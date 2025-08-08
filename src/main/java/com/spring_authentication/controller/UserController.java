@@ -13,13 +13,12 @@ public class UserController {
     private UserService userService;
 
     @PostMapping
-    public String saveUser(@RequestBody AppUser user){
-        AppUser appUser = userService.save(user);
-        return "Salvo com sucesso: " + appUser.getUsername();
+    public AppUser saveUser(@RequestBody AppUser user){
+        return userService.save(user);
     }
 
     @GetMapping
-    public String saveUser(){
+    public String getUser(){
         return "Oi";
     }
 }
