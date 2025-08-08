@@ -12,9 +12,14 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    @PostMapping
+    @PostMapping("/register")
     public AppUser saveUser(@RequestBody AppUser user){
         return userService.save(user);
+    }
+
+    @PostMapping("/login")
+    public String login(@RequestBody AppUser user){
+        return userService.login(user);
     }
 
     @GetMapping
